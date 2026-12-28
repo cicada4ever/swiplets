@@ -47,7 +47,7 @@ function normalized(value: string) {
 function defaultFavorites(apps: InstalledApplication[]) {
   return preferredApps.flatMap((aliases) => {
     const match = apps.find((app) =>
-      aliases.includes(normalized(app.name)),
+      aliases.some((alias) => normalized(app.name).includes(alias)),
     );
     return match ? [match.bundleId] : [];
   });
@@ -55,7 +55,7 @@ function defaultFavorites(apps: InstalledApplication[]) {
 
 function symbolFor(app: InstalledApplication) {
   const name = normalized(app.name);
-  if (name.includes("appstore")) return "appstore.fill";
+  if (name.includes("appstore")) return "app.fill";
   if (name.includes("letterboxd")) return "film";
   if (name === "clock") return "clock.fill";
   if (name.includes("camera")) return "camera.fill";
