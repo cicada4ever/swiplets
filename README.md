@@ -64,7 +64,7 @@ The root workspace configuration and shared build workflow make it possible to m
 
 Keep each Swiplet independent: its source, metadata, version, and dependencies should live with that Swiplet rather than being mixed into another project's folder.
 
-The workflow:
+## The workflow:
 
 1. Sets up Node.js and Bun on a GitHub-hosted runner.
 2. Installs dependencies for the workspace collection.
