@@ -1,0 +1,21 @@
+{
+  "name": "cicada-swiplets",
+  "private": true,
+  "source": {
+    "name": "Cicada's Swiplets",
+    "icon": {
+      "ios": "square.grid.2x2.fill",
+      "android": "apps"
+    }
+  },
+  "workspaces": [
+    "favorite-apps"
+  ],
+  "scripts": {
+    "build": "bun run --filter '*' build",
+    "check": "bun run --filter '*' check"
+  },
+  "devDependencies": {
+    "@swipt/cli": "0.1.0-nightly.144"
+  }
+}
