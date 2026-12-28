@@ -52,7 +52,8 @@ export default defineExtension({
 
     launchApp: defineAction({
       title: "Launch App",
-      description: "Opens an installed application by its bundle identifier.",
+      description: "Opens an installed application by its bundle identifier. Expose this action in Shortcuts so it can be added to the Home Screen, Control Center, or Lock Screen.",
+      expose: ["shortcuts"],
       input: bundleIdSchema,
       run: ({ bundleId }, { signal }) =>
         device.launchApplication(bundleId, { signal }),
