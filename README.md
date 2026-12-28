@@ -12,7 +12,6 @@ Every top-level Swiplet folder is a separate project with its own manifest, sour
 | --- | --- |
 | [Favorite Apps](./favorite-apps) | A configurable launcher grid for opening favorite apps installed on your iPhone. |
 
-More Swiplets can be added as independent workspaces without turning this repository into a single-purpose project.
 
 ## Install the collection
 
@@ -64,10 +63,6 @@ The root workspace configuration and shared build workflow make it possible to m
 6. Push the changes to `main`. The shared workflow installs dependencies, checks the workspaces, and builds the collection.
 
 Keep each Swiplet independent: its source, metadata, version, and dependencies should live with that Swiplet rather than being mixed into another project's folder.
-
-## Automated builds
-
-GitHub Actions runs automatically when changes are pushed to `main`. You can also start a build manually from **Actions → Build Swiplets → Run workflow**.
 
 The workflow:
 
