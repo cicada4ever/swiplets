@@ -1,4 +1,4 @@
-#Swiplets
+# Swiplets
 
 A growing collection of independent [Swipt](https://github.com/swipt-automation/swipt) extensions. This repository is intended to host multiple Swiplets, each maintained in its own workspace and built together through one shared toolchain.
 
