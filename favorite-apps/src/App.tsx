@@ -55,7 +55,7 @@ function defaultFavorites(apps: InstalledApplication[]) {
 
 function symbolFor(app: InstalledApplication) {
   const name = normalized(app.name);
-  if (name.includes("appstore")) return "app.storefront.fill";
+  if (name.includes("appstore")) return "appstore.fill";
   if (name.includes("letterboxd")) return "film";
   if (name === "clock") return "clock.fill";
   if (name.includes("camera")) return "camera.fill";
