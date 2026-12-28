@@ -2,10 +2,6 @@
 
 A growing collection of independent [Swipt](https://github.com/swipt-automation/swipt) extensions. This repository is intended to host multiple Swiplets, each maintained in its own workspace and built together through one shared toolchain.
 
-## Browse the collection
-
-Every top-level Swiplet folder is a separate project with its own manifest, source code, dependencies, and build configuration.
-
 ### Available Swiplets
 
 | Swiplet | Description |
@@ -14,8 +10,6 @@ Every top-level Swiplet folder is a separate project with its own manifest, sour
 
 
 ## Install the collection
-
-The recommended way to receive Swiplets and future updates is to add this repository in Swipt:
 
 1. Open **Swiplets** in Swipt.
 2. Choose **Add → Add Repository**.
