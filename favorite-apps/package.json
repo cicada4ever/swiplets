@@ -5,7 +5,6 @@
   "swiplet": {
     "id": "favorite-apps",
     "name": "Favorite Apps",
-    "summary": "Launch and manage your favorite apps from a simple grid.",
     "icon": {
       "color": "blue",
       "ios": "square.grid.2x2.fill"
@@ -17,7 +16,8 @@
     },
     "minimumAPILevel": 4,
     "app": "./src/App.tsx",
-    "extension": "./src/extension.ts"
+    "extension": "./src/extension.ts",
+    "description": "Launch and manage your favorite apps from a simple grid."
   },
   "scripts": {
     "build": "swipt project build",
