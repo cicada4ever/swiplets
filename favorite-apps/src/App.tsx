@@ -53,19 +53,6 @@ function defaultFavorites(apps: InstalledApplication[]) {
   });
 }
 
-function symbolFor(app: InstalledApplication) {
-  const name = normalized(app.name);
-  if (name.includes("appstore")) return "app.fill";
-  if (name.includes("letterboxd")) return "film";
-  if (name === "clock") return "clock.fill";
-  if (name.includes("camera")) return "camera.fill";
-  if (name.includes("serializ")) return "tv.fill";
-  if (name.includes("github")) return "chevron.left.forwardslash.chevron.right";
-  if (name.includes("calculator")) return "calculator.fill";
-  if (name.includes("ashell")) return "terminal.fill";
-  return "app.fill";
-}
-
 export default function App() {
   const [apps, setApps] = useState<InstalledApplication[]>([]);
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
@@ -173,7 +160,6 @@ export default function App() {
                       <Button
                         key={app.bundleId}
                         label={app.name}
-                        systemImage={symbolFor(app)}
                         onPress={() => openApp(app)}
                         modifiers={[
                           buttonStyle("bordered"),
@@ -216,13 +202,15 @@ export default function App() {
                   return (
                     <Button
                       key={app.bundleId}
-                      label={app.name}
-                      systemImage={
-                        selected ? "checkmark.circle.fill" : "circle"
-                      }
                       onPress={() => toggleFavorite(app.bundleId)}
                       modifiers={[buttonStyle("plain")]}
-                    />
+                    >
+                      <HStack>
+                        <Text>{app.name}</Text>
+                        <Spacer />
+                        <Text>{selected ? "✓" : ""}</Text>
+                      </HStack>
+                    </Button>
                   );
                 })}
               </List>
