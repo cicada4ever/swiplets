@@ -1,0 +1,60 @@
+name: Build Swiplets
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Check workspaces
+        run: bun run check
+
+      - name: Set Swiplet build number
+        run: |
+          node -e 'const fs = require("node:fs"); const path = "favorite-apps/package.json"; const pkg = JSON.parse(fs.readFileSync(path, "utf8")); pkg.swiplet.versionCode = Number(process.env.GITHUB_RUN_NUMBER); fs.writeFileSync(path, JSON.stringify(pkg, null, 2) + "\n");'
+
+      - name: Build Swiplets and repository index
+        run: bash .github/build.sh
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: swiplets
+          path: dist
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish nightly repository release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete nightly --yes --cleanup-tag || true
+          gh release create nightly dist/* --prerelease --title "Nightly build" --notes "Automatically built from the main branch." --target "$GITHUB_SHA"
